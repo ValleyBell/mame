@@ -329,13 +329,15 @@ void t6w28_device::device_start()
 	m_whitenoise_invert = false;
 
 	m_vgm_log = machine().vgm_logger().OpenDevice(VGMC_T6W28, clock());
-	m_vgm_log->SetProperty(0x01, 0x10000);	// m_feedback_mask, sn76496.cpp lists 0x10000 for SN76489A
-	m_vgm_log->SetProperty(0x02, 0x02);		// m_whitenoise_tap1
-	m_vgm_log->SetProperty(0x03, 0x04);		// m_whitenoise_tap2
+	// Note: The settings here are equivalents of the SN76489A settings from sn76496.cpp
+	//       and do not necessarily match what the T6W28 emulator wants.
+	m_vgm_log->SetProperty(0x01, 0x10000);	// m_feedback_mask
+	m_vgm_log->SetProperty(0x02, 0x04);		// m_whitenoise_tap1
+	m_vgm_log->SetProperty(0x03, 0x08);		// m_whitenoise_tap2
 	m_vgm_log->SetProperty(0x04, 0);		// m_negate
 	m_vgm_log->SetProperty(0x05, 0);		// m_stereo
 	m_vgm_log->SetProperty(0x06, 8);		// m_clock_divider
-	m_vgm_log->SetProperty(0x07, 1);		// m_freq0_is_max
+	m_vgm_log->SetProperty(0x07, 1);		// !m_sega_style_psg
 	m_vgm_log->SetProperty(0x08, 0);		// m_ncr_style_psg
 
 	save_item(NAME(m_register));
